@@ -1254,3 +1254,48 @@
 .page-home .home-contact__title em {margin-left:0;}
 .page-home .home-contact__availability {font-size:15px;}
 }
+
+/* Services — Equal-height staggered cards */
+@media (min-width: 769px) {
+    .page-home .home-services__grid {
+        align-items: stretch;
+        padding-bottom: 0;
+    }
+    .page-home .home-service {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 40px;
+    }
+    .page-home .home-service:nth-child(2) {
+        margin-top: 40px;
+        margin-bottom: 0;
+    }
+    .page-home .home-service__link {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+    .page-home .home-service__image {
+        flex-shrink: 0;
+    }
+    .page-home .home-service__content {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+    .page-home .home-service__title {
+        min-height: 2.3em;
+    }
+    .page-home .home-service__description {
+        flex: 1;
+    }
+}
+@media (min-width: 1025px) {
+    .page-home .home-service {
+        margin-bottom: 45px;
+    }
+    .page-home .home-service:nth-child(2) {
+        margin-top: 45px;
+        margin-bottom: 0;
+    }
+}
