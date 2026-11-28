@@ -1,169 +1,566 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Static-site CSP: no inline scripts, no third-party scripts. Fonts only from Google Fonts. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com 'self'; img-src 'self' data:; base-uri 'self'; form-action 'none'; object-src 'none'">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Dance &amp; Fitness Classes in Jaipur | THE JKC STUDIO</title>
-  <meta name="description" content="Dance and fitness classes at THE JKC STUDIO, Jagatpura, Jaipur. Hip Hop, Bollywood, Jazz, Krump, Belly Dance, Zumba, Yoga and more. Online and offline.">
 
-  <!-- REMOVE this block if global.css already loads the fonts (avoid double loading) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Manrope:wght@400;500;600&display=swap">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/dance-fitness.css">
+    <title>Dance &amp; Fitness | THE JKC STUDIO</title>
+
+    <meta name="description"
+        content="Explore professional dance and fitness classes at THE JKC STUDIO, Jagatpura, Jaipur.">
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dance-fitness.css">
+
 </head>
+
 <body class="page-dance-fitness">
-  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- PLACEHOLDER: replace with shared <header> + navbar from global components.
-       Links: index.html | index.html#services | index.html#about | index.html#contact -->
-  <header class="df-nav-placeholder">
-    <nav aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="index.html#services">Services</a>
-      <a href="index.html#about">About Us</a>
-      <a href="index.html#contact">Contact Us</a>
-    </nav>
-  </header>
+    <!-- =====================================
+         NAVBAR
+    ====================================== -->
 
-  <main id="main">
+    <header class="site-header" data-header>
 
-    <!-- 1. HERO -->
-    <section class="df-hero" aria-labelledby="df-title">
-      <div class="df-hero__text">
-        <p class="df-label">THE JKC STUDIO &middot; Jaipur</p>
-        <h1 id="df-title" class="df-display">
-          <span class="line"><span>Dance</span></span>
-          <span class="line line--indent"><span><em>&amp;</em> Fitness</span></span>
-        </h1>
-        <a class="btn" href="#admission">Join a class
-          <span class="btn__arrow" aria-hidden="true">&#8599;</span>
-          <span class="star s1" aria-hidden="true"></span><span class="star s2" aria-hidden="true"></span><span class="star s3" aria-hidden="true"></span>
-        </a>
-      </div>
+        <div class="site-header__inner">
 
-      <!-- PHOTO SLOT: assets/images/dance-pose.webp (owner floor pose). Aspect 4 / 5, keep full body visible. -->
-      <figure class="ph ph--tall df-hero__img" data-slot="dance-pose.webp">
-        <!-- <img src="assets/images/dance-pose.webp" alt="Studio owner in a white top and jeans performing a floor pose" width="1200" height="1500"> -->
-        <figcaption class="ph__tag">Photo slot &middot; dance-pose.webp &middot; 4:5</figcaption>
-      </figure>
-    </section>
+            <a class="wordmark" href="index.html"
+                aria-label="THE JKC STUDIO, home">
 
-    <!-- 2. DANCE INTRO -->
-    <section class="df-intro" aria-labelledby="dance-h">
-      <p class="df-label">Dance Classes</p>
-      <h2 id="dance-h" class="df-statement">Discover your passion for dance with <em>professional training</em> at THE JKC STUDIO.</h2>
-    </section>
+                <span class="wordmark__the label">The</span>
 
-    <!-- 3. SEVEN DANCE STYLES -->
-    <section class="df-styles" aria-labelledby="styles-h">
-      <div class="df-styles__list">
-        <h2 id="styles-h" class="df-label">Our Dance Styles</h2>
-        <ol class="df-index">
-          <li><span class="df-index__n" aria-hidden="true">01</span><span class="df-index__t">Hip Hop</span></li>
-          <li><span class="df-index__n" aria-hidden="true">02</span><span class="df-index__t">Bollywood</span></li>
-          <li><span class="df-index__n" aria-hidden="true">03</span><span class="df-index__t">Jazz</span></li>
-          <li><span class="df-index__n" aria-hidden="true">04</span><span class="df-index__t">Krump</span></li>
-          <li><span class="df-index__n" aria-hidden="true">05</span><span class="df-index__t">Belly Dance</span></li>
-          <li><span class="df-index__n" aria-hidden="true">06</span><span class="df-index__t">Semi-Classical</span></li>
-          <li><span class="df-index__n" aria-hidden="true">07</span><span class="df-index__t">Freestyle</span></li>
-        </ol>
-      </div>
-      <!-- PHOTO SLOT: dance movement (licensed/illustrative, dark-toned). Aspect 3 / 4. Do not present stock as JKC students. -->
-      <figure class="ph ph--tall df-styles__img" data-slot="dance-movement.webp">
-        <!-- <img src="assets/images/dance-movement.webp" alt="" width="900" height="1200" loading="lazy"> -->
-        <figcaption class="ph__tag">Photo slot &middot; dance-movement.webp &middot; 3:4</figcaption>
-      </figure>
-    </section>
+                <span class="wordmark__jkc">
 
-    <!-- 4. DANCE SERVICES (light section) -->
-    <section class="df-offer df-offer--light" aria-labelledby="dance-offer-h">
-      <h2 id="dance-offer-h" class="df-display df-display--md">What <em>we offer</em></h2>
-      <ul class="df-rules">
-        <li>Beginner &amp; Advanced Dance Batches</li>
-        <li>Professional Dance Training</li>
-        <li>Dance Choreography</li>
-        <li>Wedding &amp; Sangeet Choreography</li>
-        <li>Online &amp; Offline Dance Classes</li>
-        <li>Dance Workshops</li>
-      </ul>
-      <!-- PHOTO SLOT: group dance training (wide). Aspect 16 / 9 -->
-      <figure class="ph ph--wide" data-slot="dance-group.webp">
-        <!-- <img src="assets/images/dance-group.webp" alt="" width="1600" height="900" loading="lazy"> -->
-        <figcaption class="ph__tag">Photo slot &middot; dance-group.webp &middot; 16:9</figcaption>
-      </figure>
-    </section>
+                    JKC
 
-    <!-- 5. TRANSITION -->
-    <section class="df-transition" aria-labelledby="fit-h">
-      <span class="ornament" aria-hidden="true"></span>
-      <h2 id="fit-h" class="df-display df-display--xl"><span class="line"><span>Fitness</span></span><span class="line line--indent"><span><em>Classes</em></span></span></h2>
-      <p class="df-statement df-statement--sm">Make fitness fun, energetic and enjoyable with our fitness programs.</p>
-    </section>
+                    <svg class="wordmark__star"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true">
 
-    <!-- 6. FITNESS PROGRAMS -->
-    <section class="df-programs" aria-labelledby="prog-h">
-      <h2 id="prog-h" class="df-label">Our Fitness Programs</h2>
-      <div class="df-programs__grid">
-        <ul class="df-index df-index--lg">
-          <li><span class="df-index__t">Zumba</span></li>
-          <li><span class="df-index__t">Yoga</span></li>
-          <li><span class="df-index__t">Strength Training</span></li>
-          <li><span class="df-index__t">Aerobics</span></li>
-          <li><span class="df-index__t">Weight Loss Training</span></li>
-        </ul>
-        <!-- PHOTO SLOTS: yoga + strength. Aspect 4 / 5 each, second one offset downward -->
-        <figure class="ph ph--tall" data-slot="fitness-yoga.webp">
-          <!-- <img src="assets/images/fitness-yoga.webp" alt="" width="900" height="1125" loading="lazy"> -->
-          <figcaption class="ph__tag">Photo slot &middot; fitness-yoga.webp &middot; 4:5</figcaption>
-        </figure>
-        <figure class="ph ph--tall df-offset" data-slot="fitness-strength.webp">
-          <!-- <img src="assets/images/fitness-strength.webp" alt="" width="900" height="1125" loading="lazy"> -->
-          <figcaption class="ph__tag">Photo slot &middot; fitness-strength.webp &middot; 4:5</figcaption>
-        </figure>
-      </div>
-    </section>
+                        <path fill="currentColor"
+                            d="M12 0C12.8 6.5 17.5 11.2 24 12C17.5 12.8 12.8 17.5 12 24C11.2 17.5 6.5 12.8 0 12C6.5 11.2 11.2 6.5 12 0Z"/>
 
-    <!-- 7. FITNESS SERVICES -->
-    <section class="df-offer" aria-labelledby="fit-offer-h">
-      <h2 id="fit-offer-h" class="df-display df-display--md">What <em>we offer</em></h2>
-      <ul class="df-rules">
-        <li>Online &amp; Offline Fitness Classes</li>
-        <li>Group Fitness Sessions</li>
-        <li>Personal Fitness Guidance</li>
-        <li>Dance-Based Fitness Workouts</li>
-      </ul>
-    </section>
+                    </svg>
 
-    <!-- 8. ADMISSION CTA -->
-    <section class="df-cta" id="admission" aria-labelledby="cta-h">
-      <p class="df-label">Admission Open</p>
-      <h2 id="cta-h" class="df-display df-display--lg">Online &amp; Offline <em>Classes Available</em></h2>
-      <div class="df-cta__links">
-        <a class="btn" href="tel:+917665995904">Call 7665995904
-          <span class="btn__arrow" aria-hidden="true">&#8599;</span>
-          <span class="star s1" aria-hidden="true"></span><span class="star s2" aria-hidden="true"></span><span class="star s3" aria-hidden="true"></span>
-        </a>
-        <a class="text-link" href="https://www.instagram.com/the.jkc.studio/" target="_blank" rel="noopener noreferrer">@the.jkc.studio <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens Instagram in a new tab)</span></a>
-      </div>
-    </section>
-  </main>
+                </span>
 
-  <!-- PLACEHOLDER: replace with shared footer. Required client content below. -->
-  <footer class="df-footer-placeholder">
-    <p><strong>THE JKC STUDIO</strong></p>
-    <p>Jagatpura, Near CBI Fatak, Jaipur, Rajasthan</p>
-    <p><a href="tel:+917665995904">7665995904</a></p>
-    <p><a href="https://www.instagram.com/the.jkc.studio/" target="_blank" rel="noopener noreferrer">@the.jkc.studio</a></p>
-    <p>Admission Open | Online &amp; Offline Classes Available</p>
-  </footer>
+                <span class="wordmark__studio label">Studio</span>
 
-  <script src="js/global.js" defer></script>
-  <script src="js/dance-fitness.js" defer></script>
+            </a>
+
+            <button class="menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="site-nav"
+                data-menu-toggle>
+
+                <span data-menu-label>Menu</span>
+
+            </button>
+
+            <nav class="site-nav"
+                id="site-nav"
+                aria-label="Primary">
+
+                <ul class="site-nav__list">
+
+                    <li>
+                        <a class="site-nav__link"
+                            href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="site-nav__link"
+                            href="#contact">
+                            Contact Us
+                        </a>
+                    </li>
+
+                </ul>
+
+                <div class="site-nav__foot">
+
+                    <a class="label"
+                        href="tel:+917665995904">
+                        7665995904
+                    </a>
+
+                    <a class="label"
+                        href="https://www.instagram.com/the.jkc.studio/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        @the.jkc.studio
+
+                    </a>
+
+                </div>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- =====================================
+             HERO SECTION
+        ====================================== -->
+
+        <section class="df-hero">
+
+            <div class="df-hero__image"
+                aria-hidden="true">
+            </div>
+
+            <div class="df-hero__overlay"
+                aria-hidden="true">
+            </div>
+
+            <div class="df-hero__content">
+
+                <p class="df-hero__eyebrow">
+                    <span></span>
+                    THE JKC STUDIO
+                </p>
+
+                <h1 class="df-hero__title">
+
+                    <span>Dance &amp;</span>
+
+                    <em>Fitness.</em>
+
+                </h1>
+
+                <p class="df-hero__description">
+
+                    Move With Passion.<br>
+                    Create With Purpose.
+
+                </p>
+
+                <a href="#dance-classes" class="btn">
+
+                    Explore Classes
+
+                    <span aria-hidden="true">↗</span>
+
+                    <span class="btn__stars"
+                        aria-hidden="true">
+
+                        <i></i>
+                        <i></i>
+                        <i></i>
+
+                    </span>
+
+                </a>
+
+            </div>
+
+            <div class="df-hero__bottom">
+
+                <a href="#dance-classes"
+                    class="df-hero__scroll">
+
+                    <span class="df-hero__scroll-line"></span>
+
+                    Scroll to explore
+
+                </a>
+
+                <span class="df-hero__location">
+                    Jagatpura, Jaipur
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             01. DANCE CLASSES
+        ====================================== -->
+
+        <section id="dance-classes" class="df-dance">
+
+            <div class="df-section-inner">
+
+                <!-- Dance Photograph -->
+
+                <div class="df-editorial-image reveal">
+
+                    <img
+                        src="assets/images/dance-styles.png"
+                        alt="Dancers performing a Bollywood and hip hop inspired routine"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                    <span class="df-image-caption">
+                        THE JKC STUDIO / DANCE
+                    </span>
+
+                </div>
+
+
+                <!-- Dance Content -->
+
+                <div class="df-editorial-content reveal">
+
+                    <p class="df-section-label">
+
+                        <span></span>
+
+                        01 / Dance Classes
+
+                    </p>
+
+                    <h2 class="df-section-title">
+
+                        Dance <em>Classes.</em>
+
+                    </h2>
+
+                    <p class="df-section-description">
+
+                        Discover your passion for dance with
+                        professional training at THE JKC STUDIO.
+
+                    </p>
+
+
+                    <!-- Dance Styles -->
+
+                    <div class="df-content-group">
+
+                        <h3>Our Dance Styles</h3>
+
+                        <ul class="df-style-list">
+
+                            <li>Hip Hop</li>
+                            <li>Bollywood</li>
+                            <li>Jazz</li>
+                            <li>Krump</li>
+                            <li>Belly Dance</li>
+                            <li>Semi-Classical</li>
+                            <li>Freestyle</li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- Dance Offerings -->
+
+                    <div class="df-content-group">
+
+                        <h3>What We Offer</h3>
+
+                        <ul class="df-offering-list">
+
+                            <li>Beginner &amp; Advanced Dance Batches</li>
+
+                            <li>Professional Dance Training</li>
+
+                            <li>Dance Choreography</li>
+
+                            <li>Wedding &amp; Sangeet Choreography</li>
+
+                            <li>Online &amp; Offline Dance Classes</li>
+
+                            <li>Dance Workshops</li>
+
+                        </ul>
+
+                    </div>
+
+                    <a href="#contact"
+                        class="df-text-link">
+
+                        Join a Dance Class
+
+                        <span aria-hidden="true">↗</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             02. FITNESS CLASSES
+        ====================================== -->
+
+        <section id="fitness-classes" class="df-fitness">
+
+            <div class="df-section-inner df-section-inner--reverse">
+
+                <!-- Fitness Content -->
+
+                <div class="df-editorial-content reveal">
+
+                    <p class="df-section-label">
+
+                        <span></span>
+
+                        02 / Fitness Classes
+
+                    </p>
+
+                    <h2 class="df-section-title">
+
+                        Fitness <em>Classes.</em>
+
+                    </h2>
+
+                    <p class="df-section-description">
+
+                        Make fitness fun, energetic and enjoyable
+                        with our fitness programs.
+
+                    </p>
+
+
+                    <!-- Fitness Programs -->
+
+                    <div class="df-content-group">
+
+                        <h3>Our Fitness Programs</h3>
+
+                        <ul class="df-style-list">
+
+                            <li>Zumba</li>
+
+                            <li>Yoga</li>
+
+                            <li>Strength Training</li>
+
+                            <li>Aerobics</li>
+
+                            <li>Weight Loss Training</li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- Fitness Offerings -->
+
+                    <div class="df-content-group">
+
+                        <h3>What We Offer</h3>
+
+                        <ul class="df-offering-list">
+
+                            <li>Online &amp; Offline Fitness Classes</li>
+
+                            <li>Group Fitness Sessions</li>
+
+                            <li>Personal Fitness Guidance</li>
+
+                            <li>Dance-Based Fitness Workouts</li>
+
+                        </ul>
+
+                    </div>
+
+                    <a href="#contact"
+                        class="df-text-link">
+
+                        Join a Fitness Class
+
+                        <span aria-hidden="true">↗</span>
+
+                    </a>
+
+                </div>
+
+
+                <!-- Fitness Photograph -->
+
+                <div class="df-editorial-image reveal">
+
+                    <img
+                        src="assets/images/fitness-programs.png"
+                        alt="Movement and flexibility pose"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                    <span class="df-image-caption">
+                        THE JKC STUDIO / FITNESS
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             03. CONTACT & ADMISSION
+        ====================================== -->
+
+        <section id="contact" class="df-contact">
+
+            <div class="df-contact-inner">
+
+                <!-- Contact Heading -->
+
+                <div class="df-contact-content reveal">
+
+                    <p class="df-section-label">
+
+                        <span></span>
+
+                        03 / Admission Open
+
+                    </p>
+
+                    <h2 class="df-contact-title">
+
+                        Online &amp; Offline
+
+                        <em>Classes Available.</em>
+
+                    </h2>
+
+                    <p class="df-contact-description">
+
+                        Move With Passion. Create With Purpose.
+
+                    </p>
+
+                    <a href="tel:+917665995904" class="btn">
+
+                        Contact Us
+
+                        <span aria-hidden="true">↗</span>
+
+                        <span class="btn__stars"
+                            aria-hidden="true">
+
+                            <i></i>
+                            <i></i>
+                            <i></i>
+
+                        </span>
+
+                    </a>
+
+                </div>
+
+
+                <!-- Contact Details -->
+
+                <div class="df-contact-details reveal">
+
+                    <div class="df-contact-item">
+
+                        <span>Visit Us</span>
+
+                        <p>
+
+                            THE JKC STUDIO<br>
+
+                            Jagatpura, Near CBI Fatak,<br>
+
+                            Jaipur, Rajasthan
+
+                        </p>
+
+                    </div>
+
+                    <div class="df-contact-item">
+
+                        <span>Call Us</span>
+
+                        <a href="tel:+917665995904">
+
+                            +91 7665995904
+
+                        </a>
+
+                    </div>
+
+                    <div class="df-contact-item">
+
+                        <span>Follow Us</span>
+
+                        <a
+                            href="https://www.instagram.com/the.jkc.studio/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            @the.jkc.studio ↗
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="df-footer">
+
+        <div class="df-footer-inner">
+
+            <div class="df-footer-brand">
+
+                <a href="index.html">
+
+                    <span>✦</span>
+
+                    THE JKC STUDIO
+
+                </a>
+
+                <p>
+
+                    Move With Passion. Create With Purpose.
+
+                </p>
+
+            </div>
+
+            <a href="index.html"
+                class="df-footer-link">
+
+                Back to Home ↗
+
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SHARED JAVASCRIPT -->
+
+    <script src="js/global.js" defer></script>
+
 </body>
+
 </html>
