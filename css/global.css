@@ -5,10 +5,10 @@
 
    Contents:
    1. Tokens   2. Reset   3. Typography   4. Layout & section themes
-   5. Accessibility   6. Reveal & motion   7. Navbar
+   5. Accessibility   6. Reveal & motion   7. Navbar   8. Buttons & links
 
    Added after concept approval (not yet in this file):
-   Footer, Primary button, Secondary link, Star hover, Motifs.
+   Footer, Motifs.
 
    Breakpoints (media queries cannot use variables):
    480px / 768px / 1024px / 1280px
@@ -388,4 +388,123 @@ em, .accent {
 
     html.nav-open,
     html.nav-open body { overflow: hidden; }
+}
+
+/* 8. BUTTONS & LINKS ------------------------------------------------------
+   One --on switch (0 or 1) drives every hover/focus/press effect, so all
+   states stay in sync. Hover only applies on devices that can hover, so
+   nothing sticks on touch screens. Buttons and links adapt automatically to
+   .section--dark / --ivory / --wine, so no colour modifiers are needed. */
+:root {
+    --btn-line: var(--color-gold);
+    --ui-accent: var(--color-gold);
+}
+.section--ivory {
+    --btn-line: var(--color-wine);
+    --ui-accent: var(--color-crimson);
+}
+
+.btn, .link-arrow {
+    --on: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+.btn:is(:focus-visible, :active),
+.link-arrow:is(:focus-visible, :active) { --on: 1; }
+@media (hover: hover) {
+    .btn:hover, .link-arrow:hover { --on: 1; }
+}
+
+/* Primary button */
+.btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    padding: 14px 28px;
+    border: 1px solid var(--btn-line);
+    background: transparent;
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color var(--dur-base) var(--ease-out);
+}
+.btn:is(:focus-visible, :active) { color: var(--color-ivory); }
+@media (hover: hover) {
+    .btn:hover { color: var(--color-ivory); }
+}
+
+/* wine-to-crimson fill wipes in from the left */
+.btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, var(--color-wine), var(--color-crimson));
+    transform: scaleX(var(--on));
+    transform-origin: left;
+    transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* diagonal arrow (shared by buttons and links) */
+.arrow {
+    width: 12px;
+    height: 12px;
+    flex: none;
+    transform: translate(calc(var(--on) * 3px), calc(var(--on) * -3px));
+    transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* three four-point stars: fixed spots, fade and turn in, never random */
+.btn__stars i {
+    position: absolute;
+    display: block;
+    background: var(--ui-accent);
+    clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+    pointer-events: none;
+    opacity: var(--on);
+    transform: scale(calc(0.4 + 0.6 * var(--on))) rotate(calc((1 - var(--on)) * -25deg));
+    transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+.btn__stars i:nth-child(1) { width: 10px; height: 10px; top: -9px;    right: 22px; }
+.btn__stars i:nth-child(2) { width: 8px;  height: 8px;  bottom: -8px; left: 30px;  transition-delay: 60ms; }
+.btn__stars i:nth-child(3) { width: 7px;  height: 7px;  top: -6px;    left: -8px;  transition-delay: 120ms; }
+
+/* Secondary link: faint rule that draws to full on hover/focus */
+.link-arrow {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-block: 10px;
+    color: var(--fg);
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color var(--dur-base) var(--ease-out);
+}
+.link-arrow:is(:focus-visible, :active) { color: var(--ui-accent); }
+@media (hover: hover) {
+    .link-arrow:hover { color: var(--ui-accent); }
+}
+.link-arrow::before,
+.link-arrow::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 4px;
+    height: 1px;
+    background: currentColor;
+}
+.link-arrow::before { opacity: 0.3; }
+.link-arrow::after {
+    transform: scaleX(var(--on));
+    transform-origin: left;
+    transition: transform var(--dur-base) var(--ease-out);
 }
