@@ -1,0 +1,948 @@
+
+/* =========================================
+   THE JKC STUDIO — UGC & SOCIAL MEDIA
+   ========================================= */
+
+
+/* =========================================
+   01. HERO SECTION
+   ========================================= */
+
+.page-ugc .ugc-hero {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 135px 6% 100px;
+    background: #0D0D0D;
+    color: #F0E6D8;
+}
+
+
+/* Cinematic Background */
+
+.page-ugc .ugc-hero__image {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+
+    background-image: url('../assets/images/ugc-hero.png');
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+}
+
+
+/* Seamless Image Blending */
+
+.page-ugc .ugc-hero__overlay {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to right,
+            #0D0D0D 0%,
+            rgba(13, 13, 13, 0.97) 12%,
+            rgba(13, 13, 13, 0.83) 30%,
+            rgba(13, 13, 13, 0.35) 53%,
+            transparent 82%
+        ),
+        linear-gradient(
+            to bottom,
+            #0D0D0D 0%,
+            transparent 24%,
+            transparent 70%,
+            #0D0D0D 100%
+        );
+}
+
+
+/* Hero Composition */
+
+.page-ugc .ugc-hero__inner {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+}
+
+
+/* Eyebrow */
+
+.page-ugc .ugc-hero__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: #B49A70;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    margin: 0 0 30px;
+}
+
+.page-ugc .ugc-hero__eyebrow span {
+    font-size: 13px;
+}
+
+
+/* Editorial Typography */
+
+.page-ugc .ugc-hero__title {
+    font-family: 'Italiana', serif;
+    font-size: clamp(75px, 9.2vw, 150px);
+    font-weight: 400;
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    color: #F0E6D8;
+    margin: 0;
+}
+
+.page-ugc .ugc-hero__title span {
+    display: block;
+}
+
+.page-ugc .ugc-hero__title span:nth-child(2) {
+    font-size: 0.86em;
+    margin-top: 12px;
+}
+
+.page-ugc .ugc-hero__title em {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 0.82em;
+    line-height: 0.95;
+    color: #B49A70;
+    margin-left: 6%;
+    margin-top: 5px;
+}
+
+
+/* Hero Description */
+
+.page-ugc .ugc-hero__description {
+    max-width: 420px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(16px, 1.3vw, 20px);
+    font-weight: 400;
+    line-height: 1.7;
+    color: #B8A99C;
+    margin: 28px 0;
+}
+
+
+/* Signature Star */
+
+.page-ugc .ugc-hero__star {
+    position: absolute;
+    top: 24%;
+    left: 47%;
+    font-size: 28px;
+    color: #B49A70;
+    pointer-events: none;
+}
+
+
+/* Scroll Indicator */
+
+.page-ugc .ugc-hero__scroll {
+    position: absolute;
+    bottom: 30px;
+    left: 6%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: #B8A99C;
+}
+
+.page-ugc .ugc-hero__scroll-line {
+    width: 50px;
+    height: 1px;
+    background: #B49A70;
+    transition: width 0.4s ease;
+}
+
+.page-ugc .ugc-hero__scroll:hover
+.ugc-hero__scroll-line {
+    width: 75px;
+}
+
+.page-ugc .ugc-hero__location {
+    position: absolute;
+    bottom: 30px;
+    right: 6%;
+    color: #B8A99C;
+    font-size: 10px;
+}
+
+
+/* Entrance Animations */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .page-ugc .ugc-hero__image {
+        animation: ugc-image-reveal 1.5s ease both;
+    }
+
+    .page-ugc .ugc-hero__eyebrow {
+        animation: ugc-fade-up 0.8s ease both;
+    }
+
+    .page-ugc .ugc-hero__title {
+        animation: ugc-fade-up 1s ease 0.15s both;
+    }
+
+    .page-ugc .ugc-hero__description {
+        animation: ugc-fade-up 1s ease 0.35s both;
+    }
+
+    .page-ugc .ugc-hero .btn {
+        animation: ugc-fade-up 1s ease 0.5s both;
+    }
+}
+
+@keyframes ugc-fade-up {
+
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ugc-image-reveal {
+
+    from {
+        opacity: 0;
+        transform: scale(1.035);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =========================================
+   SHARED SECTION STYLING
+   ========================================= */
+
+.page-ugc .ugc-container {
+    width: 100%;
+    max-width: 1440px;
+    box-sizing: border-box;
+    margin-inline: auto;
+    padding: 0;
+}
+
+.page-ugc .ugc-section-header {
+    padding-bottom: 24px;
+    margin-bottom: 48px;
+    border-bottom: 1px solid currentColor;
+}
+
+.page-ugc .ugc-section-header .label {
+    font-size: 12px;
+    letter-spacing: 0.3em;
+}
+
+
+/* =========================================
+   02. UGC & BRAND SERVICES
+   ========================================= */
+
+.page-ugc .ugc-brand {
+    background: #F0E6D8;
+    color: #650F1C;
+    padding: 85px 6% 100px;
+}
+
+.page-ugc .ugc-brand .ugc-section-header {
+    border-color: rgba(101, 15, 28, 0.25);
+}
+
+.page-ugc .ugc-brand .ugc-section-header .label {
+    color: #650F1C;
+}
+
+.page-ugc .ugc-brand__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(45px, 8vw, 120px);
+    align-items: start;
+}
+
+
+/* Introduction */
+
+.page-ugc .ugc-brand__intro {
+    position: relative;
+    min-width: 0;
+}
+
+.page-ugc .ugc-brand__title {
+    font-family: 'Italiana', serif;
+    font-size: clamp(60px, 6.5vw, 105px);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin: 0 0 28px;
+    color: #650F1C;
+}
+
+.page-ugc .ugc-brand__title em {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-style: italic;
+    margin-left: 6%;
+    line-height: 1;
+}
+
+.page-ugc .ugc-brand__star {
+    position: absolute;
+    right: 5%;
+    top: 0;
+    font-size: 28px;
+    color: #B49A70;
+}
+
+.page-ugc .ugc-brand__intro p {
+    max-width: 450px;
+    font-size: clamp(17px, 1.4vw, 21px);
+    line-height: 1.75;
+    color: #51443D;
+    margin: 0 0 30px;
+}
+
+
+/* Editorial Image */
+
+.page-ugc .ugc-brand__image {
+    margin: 0;
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+}
+
+.page-ugc .ugc-brand__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.8s ease;
+}
+
+
+/* Numbered Service List */
+
+.page-ugc .ugc-service-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid rgba(101, 15, 28, 0.25);
+}
+
+.page-ugc .ugc-service-list li {
+    display: grid;
+    grid-template-columns: 35px minmax(0, 1fr) 25px;
+    align-items: center;
+    gap: 18px;
+    padding: 26px 0;
+    border-bottom: 1px solid rgba(101, 15, 28, 0.25);
+    transition: padding 0.35s ease;
+}
+
+.page-ugc .ugc-service-list__number {
+    font-family: 'Italiana', serif;
+    font-size: 21px;
+    color: #650F1C;
+    opacity: 0.65;
+}
+
+.page-ugc .ugc-service-list h3 {
+    font-family: 'Italiana', serif;
+    font-size: clamp(24px, 2.3vw, 36px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: #650F1C;
+    margin: 0;
+}
+
+.page-ugc .ugc-service-list__star {
+    color: #B49A70;
+    font-size: 18px;
+    text-align: center;
+    opacity: 0.6;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+@media (hover: hover) {
+
+    .page-ugc .ugc-brand__image:hover img {
+        transform: scale(1.05);
+    }
+
+    .page-ugc .ugc-service-list li:hover {
+        padding-left: 10px;
+    }
+
+    .page-ugc .ugc-service-list li:hover
+    .ugc-service-list__star {
+        opacity: 1;
+        transform: rotate(45deg) scale(1.2);
+    }
+}
+
+
+/* =========================================
+   03. SOCIAL MEDIA SERVICES
+   ========================================= */
+
+.page-ugc .ugc-social {
+    background: #0D0D0D;
+    color: #F0E6D8;
+    padding: 85px 6% 100px;
+}
+
+.page-ugc .ugc-social .ugc-section-header {
+    border-color: rgba(180, 154, 112, 0.28);
+}
+
+.page-ugc .ugc-social .ugc-section-header .label {
+    color: #B49A70;
+}
+
+.page-ugc .ugc-social__heading {
+    position: relative;
+    margin-bottom: 50px;
+}
+
+.page-ugc .ugc-social__title {
+    font-family: 'Italiana', serif;
+    font-size: clamp(60px, 7vw, 110px);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    color: #F0E6D8;
+    margin: 0;
+}
+
+.page-ugc .ugc-social__title em {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-style: italic;
+    color: #B49A70;
+    margin-left: 5%;
+}
+
+.page-ugc .ugc-social__star {
+    position: absolute;
+    top: 5px;
+    right: 25%;
+    color: #B49A70;
+    font-size: 30px;
+}
+
+.page-ugc .ugc-social__heading p {
+    max-width: 500px;
+    color: #B8A99C;
+    font-size: clamp(17px, 1.4vw, 21px);
+    line-height: 1.7;
+    margin: 24px 0 0;
+}
+
+
+/* Editorial Service Grid */
+
+.page-ugc .ugc-social__grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border-top: 1px solid rgba(180, 154, 112, 0.3);
+    border-left: 1px solid rgba(180, 154, 112, 0.3);
+}
+
+.page-ugc .ugc-social__card {
+    position: relative;
+    grid-column: span 2;
+    box-sizing: border-box;
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px;
+    overflow: hidden;
+    border-right: 1px solid rgba(180, 154, 112, 0.3);
+    border-bottom: 1px solid rgba(180, 154, 112, 0.3);
+    transition: background 0.5s ease;
+}
+
+.page-ugc .ugc-social__card:nth-child(4),
+.page-ugc .ugc-social__card:nth-child(5) {
+    grid-column: span 3;
+}
+
+.page-ugc .ugc-social__number {
+    font-family: 'Italiana', serif;
+    font-size: 24px;
+    color: #B49A70;
+}
+
+.page-ugc .ugc-social__card h3 {
+    font-family: 'Italiana', serif;
+    font-size: clamp(28px, 2.8vw, 43px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: #F0E6D8;
+    margin: 45px 0 0;
+}
+
+.page-ugc .ugc-social__card-star {
+    position: absolute;
+    top: 28px;
+    right: 28px;
+    color: #B49A70;
+    font-size: 22px;
+    transition: transform 0.5s ease;
+}
+
+@media (hover: hover) {
+
+    .page-ugc .ugc-social__card:hover {
+        background: #650F1C;
+    }
+
+    .page-ugc .ugc-social__card:hover
+    .ugc-social__card-star {
+        transform: rotate(90deg) scale(1.25);
+    }
+}
+
+
+/* =========================================
+   04. CONTACT SECTION
+   ========================================= */
+
+.page-ugc .ugc-contact {
+    background: #650F1C;
+    color: #F0E6D8;
+    padding: 55px 6% 65px;
+}
+
+.page-ugc .ugc-contact .ugc-section-header {
+    padding-bottom: 20px;
+    margin-bottom: 35px;
+    border-color: rgba(240, 230, 216, 0.25);
+}
+
+.page-ugc .ugc-contact .ugc-section-header .label {
+    color: #F0E6D8;
+}
+
+.page-ugc .ugc-contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+    align-items: center;
+    gap: clamp(40px, 7vw, 100px);
+}
+
+.page-ugc .ugc-contact__content h2 {
+    font-family: 'Italiana', serif;
+    font-size: clamp(42px, 4.5vw, 72px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    color: #F0E6D8;
+    margin: 0 0 30px;
+}
+
+.page-ugc .ugc-contact__content h2 em {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-style: italic;
+    color: #D4BC96;
+    margin-left: 4%;
+}
+
+.page-ugc .ugc-contact__details {
+    font-style: normal;
+    min-width: 0;
+}
+
+.page-ugc .ugc-contact__item {
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(240, 230, 216, 0.2);
+}
+
+.page-ugc .ugc-contact__item:first-child {
+    padding-top: 0;
+}
+
+.page-ugc .ugc-contact__item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.page-ugc .ugc-contact__item .label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: #D4BC96;
+    margin-bottom: 8px;
+}
+
+.page-ugc .ugc-contact__item p,
+.page-ugc .ugc-contact__item a {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(16px, 1.4vw, 20px);
+    line-height: 1.6;
+    text-decoration: none;
+    color: #F0E6D8;
+    margin: 0;
+}
+
+.page-ugc .ugc-contact__item a {
+    transition: color 0.3s ease;
+}
+
+.page-ugc .ugc-contact__item a:hover {
+    color: #D4BC96;
+}
+
+
+/* =========================================
+   05. FOOTER
+   ========================================= */
+
+.page-ugc .ugc-footer {
+    background: #0D0D0D;
+    color: #F0E6D8;
+    padding: 30px 6%;
+    border-top: 1px solid rgba(180, 154, 112, 0.25);
+}
+
+.page-ugc .ugc-footer__inner {
+    max-width: 1440px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.page-ugc .ugc-footer__name {
+    font-family: 'Italiana', serif;
+    font-size: 23px;
+    color: #F0E6D8;
+    text-decoration: none;
+}
+
+.page-ugc .ugc-footer__name span {
+    font-size: 13px;
+    color: #B49A70;
+}
+
+.page-ugc .ugc-footer__inner p {
+    color: #B8A99C;
+    font-size: 12px;
+    margin: 0;
+}
+
+.page-ugc .ugc-footer__home {
+    color: #B49A70;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+}
+
+
+/* =========================================
+   06. RESPONSIVE DESIGN
+   ========================================= */
+
+
+/* Short Desktop Screens */
+
+@media (min-width: 1025px) and (max-height: 850px) {
+
+    .page-ugc .ugc-hero {
+        padding-top: 110px;
+        padding-bottom: 75px;
+    }
+
+    .page-ugc .ugc-hero__title {
+        font-size: min(9vw, 19vh);
+    }
+
+    .page-ugc .ugc-hero__description {
+        margin: 22px 0;
+    }
+}
+
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+
+    .page-ugc .ugc-hero__title {
+        font-size: clamp(70px, 10vw, 110px);
+    }
+
+    .page-ugc .ugc-hero__image {
+        background-position: 65% center;
+    }
+
+    .page-ugc .ugc-brand,
+    .page-ugc .ugc-social {
+        padding: 70px 5% 80px;
+    }
+
+    .page-ugc .ugc-brand__grid {
+        gap: 35px;
+    }
+
+    .page-ugc .ugc-service-list li {
+        gap: 10px;
+        padding-block: 22px;
+    }
+
+    .page-ugc .ugc-social__card {
+        min-height: 200px;
+        padding: 22px;
+    }
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .page-ugc .ugc-hero {
+        min-height: 780px;
+        min-height: max(780px, 100svh);
+        align-items: flex-start;
+        padding: 135px 6% 90px;
+    }
+
+    .page-ugc .ugc-hero__image {
+        background-position: 72% center;
+    }
+
+    .page-ugc .ugc-hero__overlay {
+        background:
+            linear-gradient(
+                to bottom,
+                #0D0D0D 0%,
+                rgba(13, 13, 13, 0.94) 15%,
+                rgba(13, 13, 13, 0.65) 40%,
+                rgba(13, 13, 13, 0.25) 65%,
+                #0D0D0D 100%
+            ),
+            linear-gradient(
+                to right,
+                rgba(13, 13, 13, 0.75),
+                transparent
+            );
+    }
+
+    .page-ugc .ugc-hero__title {
+        font-size: clamp(58px, 12.5vw, 95px);
+        line-height: 0.95;
+    }
+
+    .page-ugc .ugc-hero__title span:nth-child(2) {
+        margin-top: 5px;
+    }
+
+    .page-ugc .ugc-hero__title em {
+        margin-left: 4%;
+    }
+
+    .page-ugc .ugc-hero__eyebrow {
+        font-size: 10px;
+        margin-bottom: 24px;
+    }
+
+    .page-ugc .ugc-hero__description {
+        max-width: 310px;
+        font-size: 16px;
+        margin: 25px 0;
+        color: #F0E6D8;
+    }
+
+    .page-ugc .ugc-hero__star {
+        top: 17%;
+        left: auto;
+        right: 8%;
+        font-size: 20px;
+    }
+
+    .page-ugc .ugc-hero__location {
+        display: none;
+    }
+
+    .page-ugc .ugc-brand,
+    .page-ugc .ugc-social {
+        padding: 55px 6% 65px;
+    }
+
+    .page-ugc .ugc-section-header {
+        padding-bottom: 18px;
+        margin-bottom: 30px;
+    }
+
+    .page-ugc .ugc-section-header .label {
+        font-size: 10px;
+        letter-spacing: 0.22em;
+    }
+
+    .page-ugc .ugc-brand__grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .page-ugc .ugc-brand__title,
+    .page-ugc .ugc-social__title {
+        font-size: clamp(48px, 10vw, 76px);
+    }
+
+    .page-ugc .ugc-brand__title em,
+    .page-ugc .ugc-social__title em {
+        margin-left: 0;
+    }
+
+    .page-ugc .ugc-brand__image {
+        max-width: none;
+        aspect-ratio: 5 / 3;
+    }
+
+    .page-ugc .ugc-brand__star,
+    .page-ugc .ugc-social__star {
+        right: 0;
+        font-size: 23px;
+    }
+
+    .page-ugc .ugc-service-list li {
+        grid-template-columns: 26px minmax(0, 1fr) 20px;
+        gap: 12px;
+        padding-block: 20px;
+    }
+
+    .page-ugc .ugc-service-list h3 {
+        font-size: 27px;
+    }
+
+    .page-ugc .ugc-social__heading {
+        margin-bottom: 30px;
+    }
+
+    .page-ugc .ugc-social__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-ugc .ugc-social__card,
+    .page-ugc .ugc-social__card:nth-child(4) {
+        grid-column: span 1;
+        min-height: 190px;
+        padding: 20px;
+    }
+
+    .page-ugc .ugc-social__card:nth-child(5) {
+        grid-column: span 2;
+    }
+
+    .page-ugc .ugc-social__card h3 {
+        font-size: 26px;
+        margin-top: 30px;
+    }
+
+    .page-ugc .ugc-social__card-star {
+        top: 20px;
+        right: 20px;
+        font-size: 17px;
+    }
+
+    .page-ugc .ugc-contact {
+        padding: 40px 6% 45px;
+    }
+
+    .page-ugc .ugc-contact__grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .page-ugc .ugc-contact__content h2 {
+        font-size: clamp(40px, 9vw, 60px);
+    }
+
+    .page-ugc .ugc-contact__content h2 em {
+        margin-left: 0;
+    }
+
+    .page-ugc .ugc-footer__inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
+
+
+/* Small Mobile */
+
+@media (max-width: 480px) {
+
+    .page-ugc .ugc-hero {
+        padding-top: 120px;
+    }
+
+    .page-ugc .ugc-hero__title {
+        font-size: 13vw;
+    }
+
+    .page-ugc .ugc-social__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-ugc .ugc-social__card,
+    .page-ugc .ugc-social__card:nth-child(4),
+    .page-ugc .ugc-social__card:nth-child(5) {
+        grid-column: span 1;
+        min-height: 155px;
+    }
+
+    .page-ugc .ugc-social__card h3 {
+        font-size: 30px;
+    }
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .page-ugc *,
+    .page-ugc *::before,
+    .page-ugc *::after {
+        animation: none;
+        transition: none;
+    }
+}
