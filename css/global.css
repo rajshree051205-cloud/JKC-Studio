@@ -6,9 +6,10 @@
    Contents:
    1. Tokens   2. Reset   3. Typography   4. Layout & section themes
    5. Accessibility   6. Reveal & motion   7. Navbar   8. Buttons & links
+   9. Footer
 
    Added after concept approval (not yet in this file):
-   Footer, Motifs.
+   Motifs.
 
    Breakpoints (media queries cannot use variables):
    480px / 768px / 1024px / 1280px
@@ -507,4 +508,97 @@ em, .accent {
     transform: scaleX(var(--on));
     transform-origin: left;
     transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* 9. FOOTER ---------------------------------------------------------------
+   Shared across all four pages. Markup carries class="site-footer section--dark".
+   One short row of information, then the oversized wordmark as the closing image. */
+.site-footer {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(64px, 9vw, 120px);
+    background: var(--bg);
+    color: var(--fg);
+    border-top: 1px solid var(--line);
+}
+
+.site-footer__inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.3fr;
+    gap: var(--space-xl) var(--space-2xl);
+    max-width: var(--content-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+.site-footer__title {
+    margin-bottom: var(--space-sm);
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 1.2rem + 3.4vw, 4rem);
+    line-height: 1;
+    letter-spacing: 0.01em;
+}
+
+.site-footer__nav ul { display: flex; flex-direction: column; gap: 2px; }
+
+/* plain footer link: underline draws in from the left */
+.site-footer__link {
+    position: relative;
+    display: inline-block;
+    padding-block: 8px;
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg);
+}
+.site-footer__link::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 4px;
+    height: 1px;
+    background: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-base) var(--ease-out);
+}
+.site-footer__link:focus-visible::after { transform: scaleX(1); }
+@media (hover: hover) {
+    .site-footer__link:hover::after { transform: scaleX(1); }
+}
+
+.site-footer__details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+    font-style: normal;
+}
+.site-footer__address {
+    max-width: 28ch;
+    margin-top: var(--space-xs);
+    color: var(--fg-muted);
+}
+
+/* Oversized wordmark: decorative closing image, cropped by the page edge.
+   If it clips at the sides, lower the font-size slightly. */
+.site-footer__mark {
+    margin-top: clamp(48px, 8vw, 112px);
+    margin-bottom: -0.1em;
+    font-family: var(--font-display);
+    font-size: 12.4vw;
+    line-height: 0.85;
+    letter-spacing: 0.02em;
+    text-align: center;
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--color-wine) 20%, rgba(101, 15, 28, 0.15));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+@media (max-width: 767.98px) {
+    .site-footer__inner { grid-template-columns: 1fr; }
 }
