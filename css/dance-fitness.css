@@ -1,0 +1,138 @@
+
+/* dance-fitness.css — every rule is scoped under .page-dance-fitness.
+   Relies on :root tokens (colors, fonts, spacing) from global.css. */
+
+/* TEMPORARY: standalone tokens so this page works without global.css.
+   DELETE this block once the shared global.css defines the same variables. */
+.page-dance-fitness {
+  --color-black: #0D0D0D; --color-wine: #650F1C; --color-crimson: #B52232;
+  --color-ivory: #F0E6D8; --color-gold: #B49A70; --color-taupe: #B8A99C;
+  --font-display: 'Cormorant Garamond', serif; --font-body: 'Manrope', sans-serif;
+  --space-xs: 8px; --space-sm: 16px; --space-md: 24px; --space-lg: 32px;
+  --space-xl: 48px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 128px;
+}
+
+.page-dance-fitness { background: var(--color-black); color: var(--color-ivory); font-family: var(--font-body); overflow-x: hidden; }
+.page-dance-fitness main { max-width: 1440px; margin: 0 auto; }
+.page-dance-fitness section { padding: var(--space-3xl) clamp(20px, 5vw, 80px); }
+.page-dance-fitness em { font-family: var(--font-display); font-style: italic; font-weight: 300; }
+.page-dance-fitness a:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 4px; }
+
+.page-dance-fitness .skip-link { position: absolute; left: -999px; top: 8px; background: var(--color-ivory); color: var(--color-black); padding: 8px 16px; z-index: 100; }
+.page-dance-fitness .skip-link:focus { left: 8px; }
+.page-dance-fitness .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* temporary placeholders — delete when shared components arrive */
+.page-dance-fitness .df-nav-placeholder, .page-dance-fitness .df-footer-placeholder { padding: var(--space-md) clamp(20px, 5vw, 80px); color: var(--color-taupe); font-size: .875rem; }
+.page-dance-fitness .df-nav-placeholder nav { display: flex; flex-wrap: wrap; gap: var(--space-md); }
+.page-dance-fitness .df-footer-placeholder { border-top: 1px solid var(--color-gold); }
+.page-dance-fitness .df-footer-placeholder p { margin: 0 0 var(--space-xs); }
+.page-dance-fitness .df-nav-placeholder a, .page-dance-fitness .df-footer-placeholder a { color: inherit; }
+
+/* type */
+.page-dance-fitness .df-label { font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--color-taupe); margin: 0 0 var(--space-md); font-weight: 500; }
+.page-dance-fitness .df-display { font-family: var(--font-display); font-weight: 300; line-height: .9; letter-spacing: -.02em; margin: 0 0 var(--space-lg); font-size: clamp(4rem, 13vw, 11rem); }
+.page-dance-fitness .df-display--xl { font-size: clamp(4.5rem, 16vw, 14rem); }
+.page-dance-fitness .df-display--lg { font-size: clamp(2.75rem, 8vw, 7rem); line-height: 1; }
+.page-dance-fitness .df-display--md { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; }
+.page-dance-fitness .df-statement { font-family: var(--font-display); font-weight: 300; font-size: clamp(1.75rem, 4.2vw, 3.75rem); line-height: 1.12; max-width: 22ch; margin: 0; }
+.page-dance-fitness .df-statement--sm { font-size: clamp(1.25rem, 2.4vw, 2rem); max-width: 34ch; margin-top: var(--space-xl); }
+
+/* line reveal (only active when JS adds .js) */
+.page-dance-fitness .line { display: block; overflow: hidden; padding-bottom: .08em; }
+.page-dance-fitness .line > span { display: block; }
+.page-dance-fitness .line--indent { padding-left: clamp(24px, 8vw, 140px); }
+.js.page-dance-fitness .line > span { transform: translateY(105%); transition: transform 1.1s cubic-bezier(.2,.7,.1,1); }
+.js.page-dance-fitness .is-in .line > span, .js.page-dance-fitness .line.is-in > span { transform: none; }
+.js.page-dance-fitness .line:nth-child(2) > span { transition-delay: .12s; }
+
+/* photo slots */
+.page-dance-fitness .ph { position: relative; margin: 0; width: 100%; background: var(--color-wine); border: 1px dashed var(--color-gold); overflow: hidden; }
+.page-dance-fitness .ph--tall { aspect-ratio: 4 / 5; }
+.page-dance-fitness .ph--wide { aspect-ratio: 16 / 9; }
+.page-dance-fitness .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
+.page-dance-fitness .ph:hover img { transform: scale(1.03); }
+.page-dance-fitness .ph__tag { position: absolute; inset: auto 12px 12px 12px; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-ivory); opacity: .7; }
+.page-dance-fitness .ph:has(img) { border: 0; }
+.page-dance-fitness .ph:has(img) .ph__tag { display: none; }
+
+/* hero */
+.page-dance-fitness .df-hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--space-xl); align-items: end; min-height: 88vh; padding-top: var(--space-2xl); }
+.page-dance-fitness .df-hero__img { margin-bottom: calc(var(--space-2xl) * -1); }
+
+/* intro */
+.page-dance-fitness .df-intro { padding-left: clamp(20px, 22vw, 360px); }
+
+/* styles index */
+.page-dance-fitness .df-styles { display: grid; grid-template-columns: 1.3fr .7fr; gap: var(--space-2xl); align-items: start; }
+.page-dance-fitness .df-styles__img { position: sticky; top: var(--space-xl); }
+.page-dance-fitness .df-index { list-style: none; margin: 0; padding: 0; }
+.page-dance-fitness .df-index li { display: flex; align-items: baseline; gap: var(--space-md); padding: var(--space-sm) 0; border-top: 1px solid rgba(180, 154, 112, .35); transition: padding-left .5s ease, color .4s ease; }
+.page-dance-fitness .df-index li:last-child { border-bottom: 1px solid rgba(180, 154, 112, .35); }
+.page-dance-fitness .df-index li:hover { padding-left: var(--space-md); color: var(--color-crimson); }
+.page-dance-fitness .df-index__n { font-size: .8rem; letter-spacing: .15em; color: var(--color-gold); min-width: 2.5ch; }
+.page-dance-fitness .df-index__t { font-family: var(--font-display); font-weight: 300; font-size: clamp(2.25rem, 6vw, 5.25rem); line-height: 1.05; }
+.page-dance-fitness .df-index--lg .df-index__t { font-size: clamp(2rem, 5vw, 4.25rem); }
+
+/* offers */
+.page-dance-fitness .df-offer { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl) var(--space-2xl); align-items: start; }
+.page-dance-fitness .df-offer .ph--wide { grid-column: 1 / -1; }
+.page-dance-fitness .df-offer--light { background: var(--color-ivory); color: var(--color-black); }
+.page-dance-fitness .df-offer--light .df-display { color: var(--color-wine); }
+.page-dance-fitness .df-offer--light .ph { border-color: var(--color-wine); }
+.page-dance-fitness .df-rules { list-style: none; margin: 0; padding: 0; font-size: 1.0625rem; line-height: 1.5; }
+.page-dance-fitness .df-rules li { padding: var(--space-sm) 0; border-top: 1px solid var(--color-gold); }
+
+/* transition into fitness */
+.page-dance-fitness .df-transition { background: var(--color-wine); position: relative; padding-top: var(--space-4xl); padding-bottom: var(--space-4xl); }
+.page-dance-fitness .ornament { display: block; width: 28px; height: 28px; background: var(--color-gold); margin-bottom: var(--space-lg); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+
+/* programs */
+.page-dance-fitness .df-programs__grid { display: grid; grid-template-columns: 1.4fr .8fr .8fr; gap: var(--space-xl); align-items: start; }
+.page-dance-fitness .df-offset { margin-top: var(--space-3xl); }
+
+/* CTA */
+.page-dance-fitness .df-cta { background: var(--color-black); border-top: 1px solid var(--color-gold); }
+.page-dance-fitness .df-cta__links { display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: center; }
+
+/* signature button */
+.page-dance-fitness .btn { position: relative; display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 48px; padding: 14px 28px; border: 1px solid var(--color-gold); background: transparent; color: var(--color-ivory); font-size: .8125rem; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; overflow: visible; transition: background .5s ease, border-color .5s ease; z-index: 0; }
+.page-dance-fitness .btn::before { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, var(--color-wine), var(--color-crimson)); opacity: 0; transition: opacity .5s ease; z-index: -1; }
+.page-dance-fitness .btn:hover::before, .page-dance-fitness .btn:focus-visible::before { opacity: 1; }
+.page-dance-fitness .btn__arrow { transition: transform .4s ease; }
+.page-dance-fitness .btn:hover .btn__arrow, .page-dance-fitness .btn:focus-visible .btn__arrow { transform: translate(3px, -3px); }
+.page-dance-fitness .btn .star { position: absolute; width: 10px; height: 10px; background: var(--color-gold); opacity: 0; transform: scale(.2) rotate(0); transition: opacity .4s ease, transform .6s ease; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); pointer-events: none; }
+.page-dance-fitness .btn .s1 { top: -8px; left: 14%; }
+.page-dance-fitness .btn .s2 { bottom: -9px; right: 22%; width: 8px; height: 8px; }
+.page-dance-fitness .btn .s3 { top: 30%; right: -9px; width: 7px; height: 7px; }
+.page-dance-fitness .btn:hover .star, .page-dance-fitness .btn:focus-visible .star { opacity: 1; transform: scale(1) rotate(45deg); }
+
+/* text link */
+.page-dance-fitness .text-link { color: var(--color-ivory); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 4px; transition: background-size .5s ease, color .4s ease; }
+.page-dance-fitness .text-link:hover { background-size: 0 1px; background-position: 100% 100%; color: var(--color-crimson); }
+
+/* responsive: 1280 / 1024 / 768 / 480 */
+@media (max-width: 1280px) { .page-dance-fitness .df-intro { padding-left: clamp(20px, 12vw, 200px); } }
+@media (max-width: 1024px) {
+  .page-dance-fitness .df-programs__grid { grid-template-columns: 1fr 1fr; }
+  .page-dance-fitness .df-programs__grid .df-index { grid-column: 1 / -1; }
+  .page-dance-fitness .df-offset { margin-top: var(--space-xl); }
+}
+@media (max-width: 768px) {
+  .page-dance-fitness section { padding-top: var(--space-2xl); padding-bottom: var(--space-2xl); }
+  .page-dance-fitness .df-hero { grid-template-columns: 1fr; min-height: 0; }
+  .page-dance-fitness .df-hero__img { margin-bottom: 0; max-width: 80%; justify-self: end; }
+  .page-dance-fitness .df-intro { padding-left: clamp(20px, 5vw, 80px); }
+  .page-dance-fitness .df-styles, .page-dance-fitness .df-offer { grid-template-columns: 1fr; }
+  .page-dance-fitness .df-styles__img { position: static; max-width: 70%; }
+}
+@media (max-width: 480px) {
+  .page-dance-fitness .df-programs__grid { grid-template-columns: 1fr; }
+  .page-dance-fitness .df-hero__img { max-width: 100%; }
+  .page-dance-fitness .btn { width: 100%; justify-content: space-between; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-dance-fitness *, .page-dance-fitness *::before { animation: none !important; transition: none !important; }
+  .js.page-dance-fitness .line > span { transform: none; }
+}
