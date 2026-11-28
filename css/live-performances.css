@@ -1,145 +1,1551 @@
-/* live-performances.css — every rule is scoped under .page-live-performances. */
 
-/* TEMPORARY: standalone tokens so this page works without global.css.
-   DELETE this block once the shared global.css defines the same variables. */
+/* =========================================
+   THE JKC STUDIO
+   LIVE PERFORMANCES & SHOWCASES
+========================================= */
+
+
+/* =========================================
+   01. PAGE FOUNDATION
+========================================= */
+
 .page-live-performances {
-  --color-black: #0D0D0D; --color-wine: #650F1C; --color-crimson: #B52232;
-  --color-ivory: #F0E6D8; --color-gold: #B49A70; --color-taupe: #B8A99C;
-  --font-display: 'Cormorant Garamond', serif; --font-body: 'Manrope', sans-serif;
-  --space-xs: 8px; --space-sm: 16px; --space-md: 24px; --space-lg: 32px;
-  --space-xl: 48px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 128px;
+    background: #0D0D0D;
+    color: #F0E6D8;
+    overflow-x: hidden;
 }
 
-.page-live-performances { background: var(--color-black); color: var(--color-ivory); font-family: var(--font-body); overflow-x: hidden; }
-.page-live-performances main { max-width: 1440px; margin: 0 auto; }
-.page-live-performances section { padding: clamp(48px, 6vw, 80px) clamp(20px, 5vw, 80px); }
-.page-live-performances em { font-family: var(--font-display); font-style: italic; font-weight: 300; }
-.page-live-performances a:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 4px; }
+.page-live-performances *,
+.page-live-performances *::before,
+.page-live-performances *::after {
+    box-sizing: border-box;
+}
 
-.page-live-performances .skip-link { position: absolute; left: -999px; top: 8px; background: var(--color-ivory); color: var(--color-black); padding: 8px 16px; z-index: 100; }
-.page-live-performances .skip-link:focus { left: 8px; }
-.page-live-performances .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.page-live-performances main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
 
-/* temporary placeholders — delete when shared components arrive */
-.page-live-performances .lp-nav-placeholder, .page-live-performances .lp-footer-placeholder { padding: var(--space-md) clamp(20px, 5vw, 80px); color: var(--color-taupe); font-size: .875rem; }
-.page-live-performances .lp-nav-placeholder { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-lg); }
-.page-live-performances .lp-nav-placeholder nav { display: flex; flex-wrap: wrap; gap: var(--space-md); }
-.page-live-performances .back-home { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; }
-.page-live-performances .lp-footer-placeholder { border-top: 1px solid var(--color-gold); }
-.page-live-performances .lp-footer-placeholder p { margin: 0 0 var(--space-xs); }
-.page-live-performances .lp-nav-placeholder a, .page-live-performances .lp-footer-placeholder a { color: inherit; }
+.page-live-performances section[id] {
+    scroll-margin-top: 90px;
+}
 
-/* type */
-.page-live-performances .lp-label { font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--color-taupe); margin: 0 0 var(--space-md); font-weight: 500; }
-.page-live-performances .lp-label--gold { color: var(--color-gold); }
-.page-live-performances .lp-display { font-family: var(--font-display); font-weight: 300; line-height: .92; letter-spacing: -.02em; margin: 0 0 var(--space-md); font-size: clamp(3.25rem, 9vw, 8rem); }
-.page-live-performances .lp-display--sig { font-size: clamp(2.75rem, 8vw, 7rem); }
-.page-live-performances .lp-display--cta { font-size: clamp(2.75rem, 8vw, 7rem); line-height: 1; }
-.page-live-performances .lp-statement { font-family: var(--font-display); font-weight: 300; font-size: clamp(1.75rem, 4.2vw, 3.75rem); line-height: 1.12; max-width: 24ch; margin: 0; }
-.page-live-performances .lp-statement--sm { font-size: clamp(1.35rem, 2.4vw, 2.1rem); max-width: 32ch; margin-bottom: var(--space-xl); }
 
-/* line reveal (only when JS adds .js) */
-.page-live-performances .line { display: block; overflow: hidden; padding-bottom: .08em; }
-.page-live-performances .line > span { display: block; }
-.page-live-performances .line--indent { padding-left: clamp(24px, 8vw, 140px); }
-.js.page-live-performances .line > span { transform: translateY(105%); transition: transform 1.2s cubic-bezier(.2,.7,.1,1); }
-.js.page-live-performances .line.is-in > span { transform: none; }
-.js.page-live-performances .line:nth-child(2) > span { transition-delay: .12s; }
-.js.page-live-performances .line:nth-child(3) > span { transition-delay: .24s; }
+/* =========================================
+   02. HERO SECTION
+========================================= */
 
-/* photo slots */
-.page-live-performances .ph { position: relative; margin: 0; width: 100%; background: var(--color-wine); border: 1px dashed var(--color-gold); overflow: hidden; }
-.page-live-performances .ph--portrait { aspect-ratio: 3 / 4; }
-.page-live-performances .ph--band { aspect-ratio: 4 / 1; }
-.page-live-performances .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s ease; }
-.page-live-performances .ph:hover img { transform: scale(1.03); }
-.page-live-performances .ph__tag { position: absolute; inset: auto 12px 12px 12px; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
-.page-live-performances .ph:has(img) { border: 0; }
-.page-live-performances .ph:has(img) .ph__tag { display: none; }
+.page-live-performances .lp-hero {
+    position: relative;
 
-/* curtain reveal (only when JS adds .js) */
-.js.page-live-performances .lp-curtain { clip-path: inset(0 0 100% 0); transition: clip-path 1.5s cubic-bezier(.7,0,.2,1); }
-.js.page-live-performances .lp-curtain.is-in { clip-path: inset(0); }
+    width: 100%;
+    min-height: 100svh;
 
-/* hero: single static stage light */
-.page-live-performances .lp-hero { position: relative; display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: var(--space-xl); min-height: 0; padding-top: var(--space-sm); padding-bottom: var(--space-lg); background: radial-gradient(ellipse 55% 70% at 78% 40%, rgba(101, 15, 28, .75), transparent 70%); }
-.page-live-performances .lp-hero__text { position: relative; z-index: 2; margin-right: calc(var(--space-2xl) * -1); }
-.page-live-performances .lp-hero__img { position: relative; z-index: 1; }
+    display: flex;
+    align-items: center;
 
-/* intro */
-.page-live-performances .lp-intro { padding-left: clamp(20px, 22vw, 360px); }
-.page-live-performances .ornament { display: block; width: 26px; height: 26px; background: var(--color-gold); margin-bottom: var(--space-lg); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+    isolation: isolate;
+    overflow: hidden;
 
-/* signature showcase: the strongest moment */
-.page-live-performances .lp-signature { background: var(--color-wine); padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); }
-.page-live-performances .lp-signature__stage { display: grid; grid-template-columns: .9fr 1.1fr; gap: var(--space-2xl); align-items: end; margin-top: var(--space-xl); }
-.page-live-performances .lp-signature .ph { border-color: var(--color-gold); background: var(--color-black); }
-.page-live-performances .lp-signature__copy { padding-bottom: var(--space-lg); }
+    background: #0D0D0D;
+}
 
-/* detail band */
-.page-live-performances .lp-band { padding: 0; }
-.page-live-performances .ph--band { border-left: 0; border-right: 0; background: var(--color-black); }
-.page-live-performances .ph--band img { filter: grayscale(1); }
 
-/* services: staggered stage list, deliberately unequal */
-.page-live-performances .lp-stage-list { list-style: none; margin: 0; padding: 0; }
-.page-live-performances .lp-stage-list li { font-family: var(--font-display); font-weight: 300; line-height: 1.05; padding: var(--space-md) 0; border-top: 1px solid rgba(180, 154, 112, .4); font-size: clamp(1.75rem, 4vw, 3.5rem); transition: color .4s ease, padding-left .6s ease; }
-.page-live-performances .lp-stage-list li:last-child { border-bottom: 1px solid rgba(180, 154, 112, .4); }
-.page-live-performances .lp-stage-list li:nth-child(1) { font-size: clamp(2.25rem, 6.5vw, 5.5rem); }
-.page-live-performances .lp-stage-list li:nth-child(2) { padding-left: 8%; font-size: clamp(2rem, 5.5vw, 4.75rem); }
-.page-live-performances .lp-stage-list li:nth-child(3) { padding-left: 16%; }
-.page-live-performances .lp-stage-list li:nth-child(4) { padding-left: 24%; }
-.page-live-performances .lp-stage-list li:nth-child(5) { padding-left: 32%; font-style: italic; }
-.page-live-performances .lp-stage-list li:hover { color: var(--color-crimson); }
+/* =========================================
+   03. THEATRICAL HERO BACKGROUND
+========================================= */
 
-/* CTA */
-.page-live-performances .lp-cta { border-top: 1px solid var(--color-gold); background: radial-gradient(ellipse 50% 80% at 20% 100%, rgba(101, 15, 28, .55), transparent 70%); }
-.page-live-performances .lp-cta__links { display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: center; }
+.page-live-performances .lp-hero__background {
+    position: absolute;
+    inset: 0;
 
-/* signature button */
-.page-live-performances .btn { position: relative; display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 48px; padding: 14px 28px; border: 1px solid var(--color-gold); background: transparent; color: var(--color-ivory); font-size: .8125rem; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; z-index: 0; transition: border-color .5s ease; }
-.page-live-performances .btn::before { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, var(--color-wine), var(--color-crimson)); opacity: 0; transition: opacity .5s ease; z-index: -1; }
-.page-live-performances .btn:hover::before, .page-live-performances .btn:focus-visible::before { opacity: 1; }
-.page-live-performances .btn__arrow { transition: transform .4s ease; }
-.page-live-performances .btn:hover .btn__arrow, .page-live-performances .btn:focus-visible .btn__arrow { transform: translate(3px, -3px); }
-.page-live-performances .btn .star { position: absolute; width: 10px; height: 10px; background: var(--color-gold); opacity: 0; transform: scale(.2); transition: opacity .4s ease, transform .6s ease; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); pointer-events: none; }
-.page-live-performances .btn .s1 { top: -8px; left: 14%; }
-.page-live-performances .btn .s2 { bottom: -9px; right: 22%; width: 8px; height: 8px; }
-.page-live-performances .btn .s3 { top: 30%; right: -9px; width: 7px; height: 7px; }
-.page-live-performances .btn:hover .star, .page-live-performances .btn:focus-visible .star { opacity: 1; transform: scale(1) rotate(45deg); }
+    z-index: -3;
+    overflow: hidden;
 
-/* text link */
-.page-live-performances .text-link { color: var(--color-ivory); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 4px; transition: background-size .5s ease, color .4s ease; }
-.page-live-performances .text-link:hover { background-size: 0 1px; background-position: 100% 100%; color: var(--color-crimson); }
+    pointer-events: none;
 
-/* responsive: 1280 / 1024 / 768 / 480 */
-@media (max-width: 1280px) { .page-live-performances .lp-intro { padding-left: clamp(20px, 12vw, 200px); } }
+    background:
+        radial-gradient(
+            ellipse at 85% 45%,
+            #3D101A 0%,
+            #1C0D11 35%,
+            #0D0D0D 75%
+        );
+}
+
+
+/* Deep Wine Atmospheric Glow */
+
+.page-live-performances .lp-hero__glow {
+    position: absolute;
+
+    width: 65%;
+    height: 90%;
+
+    right: -10%;
+    top: 5%;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(181, 34, 50, 0.24) 0%,
+            rgba(101, 15, 28, 0.16) 35%,
+            transparent 72%
+        );
+
+    filter: blur(35px);
+}
+
+
+/* Abstract Golden Spotlights */
+
+.page-live-performances .lp-hero__spotlight {
+    position: absolute;
+
+    width: 42%;
+    height: 110%;
+
+    top: -8%;
+
+    transform-origin: top center;
+
+    clip-path: polygon(
+        48% 0%,
+        52% 0%,
+        100% 100%,
+        0% 100%
+    );
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(240, 214, 163, 0.25) 0%,
+            rgba(180, 154, 112, 0.10) 45%,
+            transparent 100%
+        );
+
+    filter: blur(3px);
+}
+
+.page-live-performances .lp-hero__spotlight--one {
+    right: 4%;
+
+    transform: rotate(24deg);
+
+    opacity: 0.8;
+}
+
+.page-live-performances .lp-hero__spotlight--two {
+    right: -8%;
+
+    transform: rotate(-20deg);
+
+    opacity: 0.45;
+}
+
+
+/* Abstract Stage Floor */
+
+.page-live-performances .lp-hero__stage {
+    position: absolute;
+
+    right: 4%;
+    bottom: 9%;
+
+    width: 49%;
+    height: 15%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(180, 154, 112, 0.16),
+            rgba(101, 15, 28, 0.12) 40%,
+            transparent 72%
+        );
+
+    box-shadow:
+        0 0 80px rgba(101, 15, 28, 0.12);
+
+    transform: perspective(600px) rotateX(35deg);
+}
+
+
+/* Fine Golden Orbital Lines */
+
+.page-live-performances .lp-hero__orbit {
+    position: absolute;
+
+    width: clamp(280px, 36vw, 560px);
+    aspect-ratio: 1;
+
+    right: 6%;
+    top: 50%;
+
+    border: 1px solid rgba(180, 154, 112, 0.20);
+    border-radius: 50%;
+
+    transform: translateY(-50%) rotate(-28deg);
+
+    pointer-events: none;
+}
+
+.page-live-performances .lp-hero__orbit--one {
+    border-left-color: transparent;
+    border-bottom-color: transparent;
+}
+
+.page-live-performances .lp-hero__orbit--two {
+    width: clamp(240px, 31vw, 480px);
+
+    right: 8.5%;
+
+    border-color: rgba(180, 154, 112, 0.10);
+    border-right-color: transparent;
+
+    transform: translateY(-50%) rotate(35deg);
+}
+
+
+/* Decorative Stars */
+
+.page-live-performances .lp-hero__star {
+    position: absolute;
+
+    color: #B49A70;
+
+    line-height: 1;
+
+    text-shadow:
+        0 0 20px rgba(180, 154, 112, 0.35);
+
+    pointer-events: none;
+}
+
+.page-live-performances .lp-hero__star--one {
+    top: 27%;
+    right: 13%;
+
+    font-size: 28px;
+
+    opacity: 0.75;
+}
+
+.page-live-performances .lp-hero__star--two {
+    top: 65%;
+    right: 36%;
+
+    font-size: 13px;
+
+    opacity: 0.5;
+}
+
+.page-live-performances .lp-hero__star--three {
+    top: 46%;
+    right: 7%;
+
+    font-size: 17px;
+
+    opacity: 0.45;
+}
+
+
+/* Seamless Background Blending */
+
+.page-live-performances .lp-hero__overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: -2;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            90deg,
+            #0D0D0D 0%,
+            rgba(13, 13, 13, 0.92) 20%,
+            rgba(13, 13, 13, 0.48) 48%,
+            transparent 80%
+        ),
+        linear-gradient(
+            180deg,
+            #0D0D0D 0%,
+            transparent 23%
+        ),
+        linear-gradient(
+            0deg,
+            #0D0D0D 0%,
+            transparent 22%
+        );
+}
+
+
+/* =========================================
+   04. HERO CONTENT
+========================================= */
+
+.page-live-performances .lp-hero__content {
+    position: relative;
+
+    width: 100%;
+    max-width: 1600px;
+
+    margin: 0 auto;
+    padding: 140px 7% 135px;
+}
+
+
+/* Hero Eyebrow */
+
+.page-live-performances .lp-hero__eyebrow {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+
+    color: #B49A70;
+
+    margin: 0 0 28px;
+}
+
+.page-live-performances .lp-hero__eyebrow span {
+    display: block;
+
+    width: 34px;
+    height: 1px;
+
+    background: #B49A70;
+}
+
+
+/* Main Hero Typography */
+
+.page-live-performances .lp-hero__title {
+    font-family: "Italiana", serif;
+    font-size: clamp(65px, 7.8vw, 130px);
+    font-weight: 400;
+
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+
+    color: #F0E6D8;
+
+    margin: 0 0 28px;
+}
+
+.page-live-performances .lp-hero__title span {
+    display: block;
+}
+
+.page-live-performances .lp-hero__title em {
+    display: block;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.04em;
+    font-style: italic;
+    font-weight: 400;
+
+    color: #F0E6D8;
+}
+
+
+/* Hero Description */
+
+.page-live-performances .lp-hero__description {
+    max-width: 440px;
+
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: clamp(15px, 1.2vw, 18px);
+
+    line-height: 1.8;
+
+    color: #B8A99C;
+
+    margin: 0 0 32px;
+}
+
+
+/* Hero Bottom Details */
+
+.page-live-performances .lp-hero__bottom {
+    position: absolute;
+
+    bottom: 32px;
+    left: 7%;
+    right: 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.page-live-performances .lp-hero__scroll,
+.page-live-performances .lp-hero__location {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 10px;
+
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    color: #B49A70;
+}
+
+.page-live-performances .lp-hero__scroll {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.page-live-performances .lp-hero__scroll-line {
+    display: block;
+
+    width: 1px;
+    height: 32px;
+
+    background: #B49A70;
+
+    transition: transform 0.3s ease;
+}
+
+.page-live-performances .lp-hero__scroll:hover
+.lp-hero__scroll-line {
+    transform: translateY(5px);
+}
+
+
+/* =========================================
+   05. SHARED SECTION TYPOGRAPHY
+========================================= */
+
+.page-live-performances .lp-section-label {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+
+    color: var(--lp-accent, #B49A70);
+
+    margin: 0 0 22px;
+}
+
+.page-live-performances .lp-section-label > span {
+    display: block;
+
+    width: 30px;
+    height: 1px;
+
+    flex-shrink: 0;
+
+    background: currentColor;
+}
+
+.page-live-performances .lp-section-title {
+    font-family: "Italiana", serif;
+    font-size: clamp(48px, 5.5vw, 85px);
+    font-weight: 400;
+
+    line-height: 1;
+    letter-spacing: -0.025em;
+
+    color: #F0E6D8;
+
+    margin: 0;
+}
+
+.page-live-performances .lp-section-title em {
+    display: block;
+
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-weight: 400;
+}
+
+
+/* Editorial Text Links */
+
+.page-live-performances .lp-text-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-bottom: 8px;
+
+    border-bottom: 1px solid
+        var(--lp-accent, #B49A70);
+
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    color: var(--lp-heading, #F0E6D8);
+}
+
+.page-live-performances .lp-text-link span {
+    transition: transform 0.3s ease;
+}
+
+.page-live-performances .lp-text-link:hover span {
+    transform: translate(3px, -3px);
+}
+
+
+/* =========================================
+   06. SIGNATURE PERFORMANCE
+========================================= */
+
+.page-live-performances .lp-signature {
+    position: relative;
+
+    overflow: hidden;
+
+    background: #F0E6D8;
+    color: #650F1C;
+
+    --lp-heading: #650F1C;
+    --lp-accent: #650F1C;
+}
+
+
+/* Subtle Decorative Side Arches */
+
+.page-live-performances .lp-signature::before,
+.page-live-performances .lp-signature::after {
+    content: "";
+
+    position: absolute;
+
+    width: 340px;
+    height: 480px;
+
+    top: 50%;
+
+    border: 1px solid rgba(180, 154, 112, 0.23);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.page-live-performances .lp-signature::before {
+    left: -220px;
+
+    transform: translateY(-50%) rotate(-25deg);
+}
+
+.page-live-performances .lp-signature::after {
+    right: -220px;
+
+    transform: translateY(-50%) rotate(25deg);
+}
+
+
+/* Centered Editorial Layout */
+
+.page-live-performances .lp-signature__inner {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 0 auto;
+    padding: 85px 7%;
+
+    text-align: center;
+}
+
+
+/* Decorative Gold Ornament */
+
+.page-live-performances .lp-signature__ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    margin-bottom: 30px;
+
+    color: #B49A70;
+}
+
+.page-live-performances .lp-signature__ornament span {
+    display: block;
+
+    width: 65px;
+    height: 1px;
+
+    background: rgba(180, 154, 112, 0.65);
+}
+
+.page-live-performances .lp-signature__ornament svg {
+    display: block;
+
+    width: 22px;
+    height: 22px;
+}
+
+.page-live-performances .lp-signature
+.lp-section-label {
+    justify-content: center;
+
+    margin-bottom: 22px;
+}
+
+
+/* Signature Performance Heading */
+
+.page-live-performances .lp-signature__title {
+    font-family: "Italiana", serif;
+    font-size: clamp(54px, 6.7vw, 105px);
+    font-weight: 400;
+
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+
+    color: #650F1C;
+
+    margin: 0 0 18px;
+}
+
+.page-live-performances .lp-signature__title span {
+    display: block;
+}
+
+.page-live-performances .lp-signature__title em {
+    display: block;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.06em;
+    font-style: italic;
+    font-weight: 400;
+}
+
+
+/* Performer Name */
+
+.page-live-performances .lp-signature__performer {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(24px, 2.4vw, 34px);
+    font-style: italic;
+    font-weight: 500;
+
+    color: #650F1C;
+
+    margin: 0 0 25px;
+}
+
+
+/* Performance Description */
+
+.page-live-performances .lp-signature__description {
+    max-width: 600px;
+
+    margin: 0 auto 28px;
+
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 15px;
+
+    line-height: 1.9;
+
+    color: #51443C;
+}
+
+
+/* Performance Qualities */
+
+.page-live-performances .lp-signature__qualities {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 12px 22px;
+
+    margin-bottom: 32px;
+}
+
+.page-live-performances .lp-signature__qualities span {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+    font-style: italic;
+    font-weight: 500;
+
+    color: #650F1C;
+}
+
+.page-live-performances
+.lp-signature__qualities span[aria-hidden="true"] {
+    font-size: 10px;
+    font-style: normal;
+
+    color: #B49A70;
+}
+
+
+/* =========================================
+   07. PERFORMANCE & EVENT SERVICES
+========================================= */
+
+.page-live-performances .lp-services {
+    background: #0D0D0D;
+    color: #F0E6D8;
+
+    --lp-heading: #F0E6D8;
+    --lp-accent: #B49A70;
+}
+
+.page-live-performances .lp-services__inner {
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 90px 7%;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.85fr)
+        minmax(0, 1.15fr);
+
+    gap: clamp(45px, 7vw, 110px);
+
+    align-items: start;
+}
+
+
+/* Left Heading */
+
+.page-live-performances .lp-services__heading {
+    padding-top: 16px;
+}
+
+
+/* Decorative Ornament Under Heading */
+
+.page-live-performances .lp-services__decoration {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    color: #B49A70;
+
+    margin-top: 35px;
+}
+
+.page-live-performances .lp-services__decoration span {
+    display: block;
+
+    width: 45px;
+    height: 1px;
+
+    background: rgba(180, 154, 112, 0.4);
+}
+
+.page-live-performances .lp-services__decoration svg {
+    display: block;
+
+    width: 16px;
+    height: 16px;
+}
+
+
+/* Editorial Service List */
+
+.page-live-performances .lp-services__list {
+    min-width: 0;
+
+    border-top: 1px solid
+        rgba(180, 154, 112, 0.28);
+}
+
+.page-live-performances .lp-service {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        32px minmax(0, 1fr) 20px;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 25px 4px;
+
+    border-bottom: 1px solid
+        rgba(180, 154, 112, 0.28);
+
+    transition:
+        background 0.35s ease,
+        padding 0.35s ease;
+}
+
+
+/* Service Number */
+
+.page-live-performances .lp-service__number {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 11px;
+
+    letter-spacing: 0.12em;
+
+    color: #B49A70;
+}
+
+
+/* Service Title */
+
+.page-live-performances .lp-service__title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(25px, 2.5vw, 37px);
+    font-weight: 400;
+
+    line-height: 1.15;
+
+    color: #F0E6D8;
+
+    margin: 0;
+
+    transition: color 0.35s ease;
+}
+
+
+/* Decorative Service Star */
+
+.page-live-performances .lp-service__star {
+    font-size: 14px;
+
+    color: #B49A70;
+
+    opacity: 0.55;
+
+    text-align: center;
+
+    transition:
+        transform 0.4s ease,
+        opacity 0.3s ease;
+}
+
+
+/* Subtle Editorial Hover */
+
+@media (hover: hover) {
+
+    .page-live-performances .lp-service:hover {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(101, 15, 28, 0.22),
+                transparent
+            );
+
+        padding-left: 12px;
+    }
+
+    .page-live-performances
+    .lp-service:hover .lp-service__title {
+        color: #D7B98C;
+    }
+
+    .page-live-performances
+    .lp-service:hover .lp-service__star {
+        opacity: 1;
+
+        transform: rotate(45deg) scale(1.15);
+    }
+
+}
+
+.page-live-performances .lp-services__list
+.lp-text-link {
+    margin-top: 30px;
+}
+
+
+/* =========================================
+   08. CONTACT SECTION
+========================================= */
+
+.page-live-performances .lp-contact {
+    background: #650F1C;
+    color: #F0E6D8;
+
+    --lp-accent: #B49A70;
+}
+
+.page-live-performances .lp-contact__inner {
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 75px 7%;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.3fr)
+        minmax(0, 0.7fr);
+
+    gap: 70px;
+
+    align-items: center;
+}
+
+
+/* Contact Heading */
+
+.page-live-performances .lp-contact__title {
+    font-family: "Italiana", serif;
+    font-size: clamp(40px, 4.5vw, 68px);
+    font-weight: 400;
+
+    line-height: 1.05;
+
+    color: #F0E6D8;
+
+    margin: 0 0 18px;
+}
+
+.page-live-performances .lp-contact__title em {
+    display: block;
+
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-weight: 400;
+}
+
+.page-live-performances .lp-contact__description {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    color: #E0C9BD;
+
+    margin: 0 0 28px;
+}
+
+
+/* Contact Details */
+
+.page-live-performances .lp-contact__details {
+    display: grid;
+
+    gap: 20px;
+
+    padding-left: 40px;
+
+    border-left: 1px solid
+        rgba(180, 154, 112, 0.4);
+}
+
+.page-live-performances .lp-contact__item > span {
+    display: block;
+
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 10px;
+
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+
+    color: #B49A70;
+
+    margin-bottom: 8px;
+}
+
+.page-live-performances .lp-contact__item p,
+.page-live-performances .lp-contact__item a {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    color: #F0E6D8;
+
+    margin: 0;
+
+    text-decoration: none;
+}
+
+.page-live-performances .lp-contact__item a {
+    overflow-wrap: anywhere;
+
+    transition: color 0.3s ease;
+}
+
+.page-live-performances .lp-contact__item a:hover {
+    color: #D7B98C;
+}
+
+
+/* =========================================
+   09. FOOTER
+========================================= */
+
+.page-live-performances .lp-footer {
+    background: #0D0D0D;
+
+    border-top: 1px solid
+        rgba(180, 154, 112, 0.2);
+}
+
+.page-live-performances .lp-footer__inner {
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 32px 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+}
+
+.page-live-performances .lp-footer__brand > a {
+    font-family: "Italiana", serif;
+    font-size: 23px;
+
+    letter-spacing: 0.05em;
+    text-decoration: none;
+
+    color: #F0E6D8;
+}
+
+.page-live-performances .lp-footer__brand > a span {
+    font-size: 14px;
+
+    color: #B49A70;
+
+    margin-right: 6px;
+}
+
+.page-live-performances .lp-footer__brand p {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 11px;
+
+    color: #B8A99C;
+
+    margin: 8px 0 0;
+}
+
+.page-live-performances .lp-footer__link {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 10px;
+
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    color: #B49A70;
+
+    transition: color 0.3s ease;
+}
+
+.page-live-performances .lp-footer__link:hover {
+    color: #F0E6D8;
+}
+
+
+/* =========================================
+   10. KEYBOARD ACCESSIBILITY
+========================================= */
+
+.page-live-performances .lp-text-link:focus-visible,
+.page-live-performances .lp-footer__link:focus-visible,
+.page-live-performances .lp-hero__scroll:focus-visible,
+.page-live-performances .lp-contact__item a:focus-visible {
+    outline: 2px solid #B49A70;
+    outline-offset: 6px;
+}
+
+
+/* =========================================
+   11. TABLET RESPONSIVE DESIGN
+========================================= */
+
 @media (max-width: 1024px) {
-  .page-live-performances .lp-hero__text { margin-right: calc(var(--space-xl) * -1); }
-  .page-live-performances .lp-signature__stage { gap: var(--space-xl); }
+
+    .page-live-performances .lp-hero__content {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .page-live-performances .lp-hero__title {
+        font-size: clamp(65px, 9vw, 105px);
+    }
+
+    .page-live-performances .lp-hero__orbit {
+        right: 1%;
+    }
+
+    .page-live-performances .lp-hero__orbit--two {
+        right: 3.5%;
+    }
+
+    .page-live-performances .lp-signature__inner {
+        padding: 75px 7%;
+    }
+
+    .page-live-performances .lp-services__inner {
+        padding: 75px 6%;
+
+        gap: 45px;
+    }
+
+    .page-live-performances .lp-service {
+        gap: 12px;
+
+        padding-top: 22px;
+        padding-bottom: 22px;
+    }
+
+    .page-live-performances .lp-contact__inner {
+        gap: 40px;
+    }
+
+    .page-live-performances .lp-contact__details {
+        padding-left: 28px;
+    }
+
 }
+
+
+/* =========================================
+   12. MOBILE RESPONSIVE DESIGN
+========================================= */
+
 @media (max-width: 768px) {
-  .page-live-performances section { padding-top: clamp(48px, 11vw, 64px); padding-bottom: clamp(48px, 11vw, 64px); }
-  .page-live-performances .lp-signature { padding-top: clamp(56px, 12vw, 80px); padding-bottom: clamp(56px, 12vw, 80px); }
-  /* hero stays two columns: text left, photo beside it */
-  .page-live-performances .lp-hero { grid-template-columns: 1fr 1fr; gap: var(--space-sm); padding-top: var(--space-sm); padding-bottom: var(--space-lg); }
-  .page-live-performances .lp-hero__text { margin-right: 0; }
-  .page-live-performances .lp-hero__img { margin-right: calc(clamp(20px, 5vw, 80px) * -1); }
-  .page-live-performances .lp-hero .lp-display { font-size: clamp(2rem, 8.5vw, 5rem); }
-  .page-live-performances .lp-intro { padding-left: clamp(20px, 5vw, 80px); }
-  .page-live-performances .lp-signature__stage { grid-template-columns: 1fr 1fr; gap: var(--space-md); align-items: center; }
-  .page-live-performances .ph--band { aspect-ratio: 2.4 / 1; }
-  .page-live-performances .lp-stage-list li:nth-child(n+2) { padding-left: 4%; }
+
+    /* Hero */
+
+    .page-live-performances .lp-hero {
+        min-height: 100svh;
+    }
+
+    .page-live-performances .lp-hero__content {
+        padding: 145px 7% 110px;
+    }
+
+    .page-live-performances .lp-hero__title {
+        font-size: clamp(49px, 10.5vw, 80px);
+
+        margin-bottom: 24px;
+    }
+
+    .page-live-performances .lp-hero__eyebrow {
+        font-size: 9px;
+
+        margin-bottom: 22px;
+    }
+
+    .page-live-performances .lp-hero__description {
+        max-width: 340px;
+
+        font-size: 14px;
+
+        margin-bottom: 28px;
+    }
+
+
+    /* Mobile Background Composition */
+
+    .page-live-performances .lp-hero__background {
+        background:
+            radial-gradient(
+                ellipse at 85% 35%,
+                #3D101A,
+                #1C0D11 40%,
+                #0D0D0D 85%
+            );
+    }
+
+    .page-live-performances .lp-hero__glow {
+        width: 100%;
+
+        right: -35%;
+        top: -10%;
+    }
+
+    .page-live-performances .lp-hero__spotlight {
+        width: 65%;
+
+        opacity: 0.4;
+    }
+
+    .page-live-performances .lp-hero__orbit {
+        width: 300px;
+
+        right: -100px;
+        top: 38%;
+
+        opacity: 0.7;
+    }
+
+    .page-live-performances .lp-hero__orbit--two {
+        width: 260px;
+
+        right: -80px;
+    }
+
+    .page-live-performances .lp-hero__stage {
+        width: 90%;
+
+        right: -25%;
+        bottom: 12%;
+    }
+
+    .page-live-performances .lp-hero__star--one {
+        top: 20%;
+        right: 12%;
+
+        font-size: 20px;
+    }
+
+    .page-live-performances .lp-hero__star--two {
+        display: none;
+    }
+
+    .page-live-performances .lp-hero__star--three {
+        top: 67%;
+        right: 8%;
+
+        font-size: 12px;
+    }
+
+    .page-live-performances .lp-hero__overlay {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(13, 13, 13, 0.75),
+                rgba(13, 13, 13, 0.25)
+            ),
+            linear-gradient(
+                0deg,
+                #0D0D0D 0%,
+                transparent 25%
+            ),
+            linear-gradient(
+                180deg,
+                #0D0D0D 0%,
+                transparent 20%
+            );
+    }
+
+    .page-live-performances .lp-hero__bottom {
+        bottom: 22px;
+    }
+
+    .page-live-performances .lp-hero__location {
+        display: none;
+    }
+
+
+    /* Signature Performance */
+
+    .page-live-performances .lp-signature__inner {
+        padding: 65px 7%;
+    }
+
+    .page-live-performances .lp-signature__title {
+        font-size: clamp(45px, 10vw, 75px);
+    }
+
+    .page-live-performances .lp-signature__description {
+        font-size: 14px;
+    }
+
+    .page-live-performances .lp-signature__qualities {
+        gap: 10px 15px;
+    }
+
+    .page-live-performances
+    .lp-signature__qualities span {
+        font-size: 21px;
+    }
+
+    .page-live-performances .lp-signature::before,
+    .page-live-performances .lp-signature::after {
+        opacity: 0.5;
+    }
+
+
+    /* Performance Services */
+
+    .page-live-performances .lp-services__inner {
+        grid-template-columns: 1fr;
+
+        padding: 65px 7%;
+
+        gap: 35px;
+    }
+
+    .page-live-performances .lp-services__heading {
+        padding-top: 0;
+    }
+
+    .page-live-performances .lp-section-title {
+        font-size: clamp(46px, 10vw, 70px);
+    }
+
+    .page-live-performances .lp-services__decoration {
+        margin-top: 22px;
+    }
+
+    .page-live-performances .lp-service__title {
+        font-size: 29px;
+    }
+
+
+    /* Contact */
+
+    .page-live-performances .lp-contact__inner {
+        grid-template-columns: 1fr;
+
+        padding: 55px 7%;
+
+        gap: 35px;
+    }
+
+    .page-live-performances .lp-contact__details {
+        border-left: none;
+
+        border-top: 1px solid
+            rgba(180, 154, 112, 0.4);
+
+        padding-left: 0;
+        padding-top: 28px;
+    }
+
+
+    /* Footer */
+
+    .page-live-performances .lp-footer__inner {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 20px;
+    }
+
 }
-@media (max-width: 520px) {
-  .page-live-performances .lp-hero .lp-display { font-size: clamp(1.5rem, 7.6vw, 2.2rem); }
-  .page-live-performances .lp-display--sig { font-size: clamp(2.25rem, 10vw, 3rem); }
-  .page-live-performances .lp-signature__stage { grid-template-columns: 1fr; }
-  .page-live-performances .btn { width: auto; min-height: 44px; padding: 10px 16px; }
+
+
+/* =========================================
+   13. SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 480px) {
+
+    .page-live-performances .lp-hero__title {
+        font-size: clamp(40px, 11vw, 54px);
+    }
+
+    .page-live-performances .lp-hero__content {
+        padding-top: 125px;
+        padding-bottom: 100px;
+    }
+
+    .page-live-performances .lp-section-label {
+        font-size: 9px;
+
+        letter-spacing: 0.17em;
+    }
+
+    .page-live-performances .lp-signature__title {
+        font-size: clamp(38px, 10.5vw, 52px);
+    }
+
+    .page-live-performances .lp-signature__ornament span {
+        width: 45px;
+    }
+
+    .page-live-performances
+    .lp-signature__qualities span {
+        font-size: 19px;
+    }
+
+    .page-live-performances .lp-service {
+        grid-template-columns:
+            24px minmax(0, 1fr) 14px;
+
+        gap: 10px;
+
+        padding: 20px 0;
+    }
+
+    .page-live-performances .lp-service__title {
+        font-size: 25px;
+    }
+
+    .page-live-performances .lp-service__number {
+        font-size: 10px;
+    }
+
+    .page-live-performances .lp-service__star {
+        font-size: 11px;
+    }
+
+    .page-live-performances .lp-text-link {
+        font-size: 10px;
+
+        letter-spacing: 0.1em;
+
+        gap: 12px;
+    }
+
+    .page-live-performances .lp-contact__title {
+        font-size: 38px;
+    }
+
 }
+
+
+/* =========================================
+   14. SHORT DESKTOP SCREENS
+========================================= */
+
+@media (min-width: 769px) and (max-height: 760px) {
+
+    .page-live-performances .lp-hero__content {
+        padding-top: 115px;
+        padding-bottom: 100px;
+    }
+
+    .page-live-performances .lp-hero__title {
+        font-size: clamp(60px, 7vw, 105px);
+
+        margin-bottom: 22px;
+    }
+
+    .page-live-performances .lp-hero__eyebrow {
+        margin-bottom: 20px;
+    }
+
+    .page-live-performances .lp-hero__description {
+        margin-bottom: 25px;
+    }
+
+}
+
+
+/* =========================================
+   15. REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .page-live-performances *, .page-live-performances *::before { animation: none !important; transition: none !important; }
-  .js.page-live-performances .line > span { transform: none; }
-  .js.page-live-performances .lp-curtain { clip-path: none; }
+
+    .page-live-performances .lp-hero__scroll-line,
+    .page-live-performances .lp-text-link span,
+    .page-live-performances .lp-service,
+    .page-live-performances .lp-service__title,
+    .page-live-performances .lp-service__star,
+    .page-live-performances .lp-contact__item a,
+    .page-live-performances .lp-footer__link {
+        transition: none;
+    }
+
+}
+/* =========================================
+   GOLDEN DANCER ARTWORK
+========================================= */
+
+.page-live-performances .lp-hero__art {
+    position: absolute;
+
+    top: 52%;
+    right: 9%;
+
+    width: 32%;
+    height: 76%;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    mix-blend-mode: screen;
+
+    opacity: 0.95;
+
+    pointer-events: none;
+}
+
+.page-live-performances .lp-hero__art img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 0 12px rgba(180, 154, 112, 0.15));
+}
+
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+
+    .page-live-performances .lp-hero__art {
+        right: 4%;
+        width: 36%;
+        height: 65%;
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .page-live-performances .lp-hero__art {
+        right: -5%;
+        top: 42%;
+
+        width: 65%;
+        height: 65%;
+
+        opacity: 0.25;
+    }
+
+}
+.page-live-performances .lp-hero__art img {
+    width: auto;
+    height: 100%;
+    max-width: none;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    clip-path: inset(2.2% 17.2% 2.2% 17.2%);
+    transform: scale(1.15);
 }
